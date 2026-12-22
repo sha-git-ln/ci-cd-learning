@@ -9,12 +9,19 @@ jobs:
     hello:
         runs-on: ubuntu-latest
         steps:
-            - name : Understand the runner
+            - name : Understand the runner ok
               run : |
                 echo "Hello from Github Actions"
                 echo "Machine:"
                 uname -a
                 echo "Current directory:"
                 pwd
+            - name : checkout souce code
+              uses : actions/checkout@v3
+            - name : show repository files
+              run: |
+                pwd
+                ls -la 
+
 
   

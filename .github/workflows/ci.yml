@@ -22,6 +22,18 @@ jobs:
               run: |
                 pwd
                 ls -la 
+            - name : Install dependencies
+              run: |
+                pip install -r requirements.txt
+                pip install pytest httpx
+            - name : Run Tests
+              env : 
+                TEST_MODE: "true"
+                PYTHONPATH: .
+              run : |
+                pytest -q
+
+
 
 
   

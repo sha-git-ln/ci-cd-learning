@@ -1,48 +1,42 @@
 name: CI Learning
 
 on:
-  pull_request:
+  push:
     branches:
-      - main
+      - ci-learning
+
 jobs:
-    stage-1:
+    hello:
         runs-on: ubuntu-latest
         steps:
-            - name : Understand the runner
-              run: |
-                echo "Hello from GitHub Actions"
+            - name : Understand the runner ok
+              run : |
+                echo "Hello from Github Actions"
                 echo "Machine:"
                 uname -a
                 echo "Current directory:"
                 pwd
-            - name: Checkout source code
-              uses: actions/checkout@v3
-            - name: Show repository files
+            - name : checkout souce code
+              uses: actions/checkout@v4
+            - name: Set up Python 3.12
+              uses: actions/setup-python@v5
+              with:
+                python-version: "3.12"
+                cache: "pip"
+            - name : show repository files
               run: |
                 pwd
-                ls -la
-            - name: Setup Python
-              uses: actions/setup-python@v7
-              with:
-                python-version: '3.11'
-
-            - name: Check Python version
-              run: |
-                python --version
-                pip --version
-
-            - name: Install dependencies
+                ls -la 
+            - name : Install dependencies
               run: |
                 pip install -r requirements.txt
                 pip install pytest httpx
-
-            - name: Run tests
-              env:
-                TEST_MODE: "false"
+            - name : Run Tests
+              env : 
+                TEST_MODE: "true"
                 PYTHONPATH: .
-              run: |
+              run : |
                 pytest -q
-
             - name: Build Docker image
               run: |
                 docker build -t production-rag:ci .
@@ -53,7 +47,6 @@ jobs:
                 -p 8080:8080 \
                 -e TEST_MODE=true \
                 production-rag:ci
-
             - name: Health check
               run: |
                 for i in {1..20}; do
@@ -73,4 +66,10 @@ jobs:
               if: always()
               run: |
                 docker rm -f production-rag-ci || true
-    
+
+
+
+
+
+
+  
